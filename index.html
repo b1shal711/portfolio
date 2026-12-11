@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bishal@backend — Bishal Agarwal</title>
+<meta name="description" content="Bishal Agarwal — Senior Software Engineer at Lyearn. Spring Boot, GraphQL, Kafka, Couchbase, Redis.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0f14'/><text x='5' y='23' font-family='monospace' font-size='18' fill='%2334d399'>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ───────────── status bar ───────────── -->
+<header class="statusbar">
+  <div class="sb-left">
+    <span class="dot ok"></span>
+    <span class="mono">bishal-agarwal<span class="dim">.svc.cluster.local</span></span>
+  </div>
+  <nav class="sb-nav mono">
+    <a href="#whoami">/whoami</a>
+    <a href="#services">/services</a>
+    <a href="#metrics">/metrics</a>
+    <a href="#deployments">/deployments</a>
+    <a href="#stack">/health</a>
+    <a href="#config">/config</a>
+    <a href="#how">/how</a>
+    <a href="#play">/play</a>
+    <a href="#jobs">/jobs</a>
+  </nav>
+  <div class="sb-right mono dim">
+    <button class="night-btn" data-night-toggle title="On-call mode">☾</button>
+    <span>uptime <b id="uptime">—</b></span>
+  </div>
+</header>
+
+<div class="incident-banner mono" id="incident" hidden role="alert">
+  <span class="siren"></span><b>P1 · 02:07 IST</b> <span id="incMsg">prod is on fire. pager → bishal.</span>
+  <span class="dim">type</span> <code>ack</code> <span class="dim">in the terminal</span>
+</div>
+
+<aside class="trace mono" id="trace" aria-label="Request trace of this page">
+  <div class="tr-head"><span class="dim">trace</span> <span id="trId">4bf92f35</span></div>
+  <div id="trRows"></div>
+  <div class="tr-foot" id="trFoot"><span class="dim">in flight…</span></div>
+</aside>
+<div class="trace-bar" id="traceBar" aria-hidden="true"></div>
+
+<div class="pager mono" id="pager" hidden>
+  <div class="pager-screen"><span id="pagerMsg">ON-CALL</span></div>
+  <div class="pager-btns"><button data-night-toggle title="Leave on-call mode">✕ off duty</button></div>
+</div>
+
+<main>
+
+<!-- ───────────── hero ───────────── -->
+<section class="hero" id="whoami">
+  <div class="cover" style="background-image:url('assets/cover.jpg')"></div>
+
+  <div class="hero-grid">
+    <div class="id-card">
+      <img class="avatar" src="assets/avatar.jpg" alt="Bishal Agarwal">
+      <h1>Bishal Agarwal</h1>
+      <p class="role">Senior Software Engineer <span class="at">@</span> Lyearn</p>
+      <ul class="meta mono">
+        <li><span class="k">region</span> Chennai, IN</li>
+        <li><span class="k">owns</span> OKR · Productivity</li>
+        <li><span class="k">since</span> NIT Trichy '22</li>
+      </ul>
+      <div class="pills">
+        <span class="pill ok" id="statusPill"><span class="dot ok"></span><span id="statusText">200 OK</span></span>
+        <span class="pill">on-call ready</span>
+      </div>
+      <a class="btn mono" href="https://www.linkedin.com/in/bishal-agarwal-b55521172" target="_blank" rel="noopener">GET /linkedin →</a>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+        <span class="term-title mono">zsh — bishal@prod</span>
+      </div>
+      <div class="term-scroll" id="termScroll">
+      <pre class="term-body mono"><span class="prompt">$</span> <span id="cmd"></span><span class="caret" id="introCaret"></span>
+<code id="resp" class="resp" hidden><span class="dim">HTTP/1.1 <span class="g">200 OK</span>
+content-type: application/json
+x-served-by: spring-boot/3.5 · java/25</span>
+
+{
+  <span class="key">"name"</span>: <span class="str">"Bishal Agarwal"</span>,
+  <span class="key">"title"</span>: <span class="str">"Senior Software Engineer"</span>,
+  <span class="key">"company"</span>: <span class="str">"Lyearn"</span>,
+  <span class="key">"tagline"</span>: <span class="str">"I write backend code that nobody sees and everybody breaks."</span>,
+  <span class="key">"owns"</span>: [<span class="str">"okr-module"</span>, <span class="str">"productivity-tool"</span>],
+  <span class="key">"stack"</span>: [<span class="str">"Spring Boot"</span>, <span class="str">"GraphQL"</span>, <span class="str">"Kafka"</span>, <span class="str">"Couchbase"</span>, <span class="str">"Redis"</span>],
+  <span class="key">"monorepoModules"</span>: <span class="num">40</span>,
+  <span class="key">"commits2026"</span>: <span class="num">1044</span>,
+  <span class="key">"prsMerged"</span>: <span class="num">224</span>,
+  <span class="key">"pagerRingsAt"</span>: <span class="str">"02:00 IST"</span>,
+  <span class="key">"reviewsYourPR"</span>: <span class="bool">true</span>,
+  <span class="key">"leavesComments"</span>: <span class="bool">true</span>
+}</code></pre>
+      <div class="shell mono" id="shell" hidden>
+        <div id="out"></div>
+        <label class="in-line"><span class="prompt">recruiter@bishal:~$</span><input id="in" autocomplete="off" spellcheck="false" aria-label="Terminal input"></label>
+      </div>
+      </div>
+      <div class="term-hints mono" id="hints"><span class="dim">try</span> <button data-cmd="help">help</button><button data-cmd="git log">git log</button><button data-cmd="sudo hire bishal">sudo hire bishal</button><button data-cmd="page-me">page-me</button><button data-cmd="play">play</button><button data-cmd="loadtest">loadtest</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── about ───────────── -->
+<section class="block">
+  <h2 class="mono"><span class="hash">#</span> README.md</h2>
+  <div class="readme">
+    <p>I build platforms that connect <em>how companies work</em> to <em>how they perform</em>. At Lyearn I lead
+      development of enterprise OKR and productivity analytics software, and I own the OKR module end to end:
+      API contracts, access control, and cascade logic that follows real org structures.</p>
+    <p>Day to day I look after a 40-module monorepo and argue with GraphQL for a living. Spring Boot, Couchbase,
+      Redis, Kafka. I didn't choose this stack; it chose me. When something crashes at 2 AM, my phone rings.</p>
+    <p class="dim">Before this I got through a legacy-to-React migration at Imarticus Learning. If you've never
+      migrated a legacy codebase, congratulations: you still have hope.</p>
+  </div>
+</section>
+
+<!-- ───────────── metrics ───────────── -->
+<section class="block" id="metrics">
+  <h2 class="mono"><span class="hash">#</span> git log --author=bishal --since=2026-01-01 <span class="dim">| render --as=city</span></h2>
+
+  <div class="stats">
+    <div class="stat"><b class="mono">1,044</b><span>commits this year</span></div>
+    <div class="stat"><b class="mono">224</b><span>pull requests merged</span></div>
+    <div class="stat"><b class="mono">167</b><span>days with at least one commit</span></div>
+    <div class="stat"><b class="mono">3</b><span>products built from zero</span></div>
+  </div>
+
+  <figure class="city-wrap">
+    <div class="city" id="city" role="img" aria-label="Skyline of 2026: one building per week, one window per commit. Amber windows are commits made between midnight and 5 AM."></div>
+    <div class="city-tip mono" id="cityTip" hidden></div>
+    <figcaption class="city-legend mono">
+      <span><i class="win"></i> one commit</span>
+      <span><i class="win night"></i> committed between 00:00 and 05:00</span>
+      <span class="dim">one building per week · 689 hand-written commits (merges not drawn) · hover a building</span>
+    </figcaption>
+  </figure>
+
+  <div class="charts">
+    <figure class="chart">
+      <figcaption class="mono dim">commits / weekday</figcaption>
+      <div class="hbars mono">
+        <div style="--v:115"><span>Mon</span><i></i><b>115</b></div>
+        <div style="--v:151"><span>Tue</span><i></i><b>151</b></div>
+        <div style="--v:111"><span>Wed</span><i></i><b>111</b></div>
+        <div style="--v:169" class="peak"><span>Thu</span><i></i><b>169</b></div>
+        <div style="--v:109"><span>Fri</span><i></i><b>109</b></div>
+        <div style="--v:24"><span>Sat</span><i></i><b>24</b></div>
+        <div style="--v:10"><span>Sun</span><i></i><b>10</b></div>
+      </div>
+    </figure>
+    <figure class="chart night-card">
+      <figcaption class="mono dim">night shift</figcaption>
+      <b class="mono big" id="nightCount">29</b>
+      <p>commits pushed between midnight and 5 AM, across <span id="nightDays">11</span> nights.
+        The busiest: <span class="mono" id="nightBest">—</span>.</p>
+      <button class="ghost mono" data-night-toggle>☾ see the site after dark</button>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── services ───────────── -->
+<section class="block" id="services">
+  <h2 class="mono"><span class="hash">#</span> cat ~/shipped/*/CHANGELOG.md</h2>
+  <p class="lede">What I built, what broke, and what it taught me. <span class="mono add-k">+</span> shipped ·
+    <span class="mono fix-k">!</span> broke · <span class="mono learn-k">→</span> learned</p>
+  <div class="svc-grid">
+    <article class="svc">
+      <header><span class="dot ok"></span><h3 class="mono">okrs</h3><span class="ver mono">v3.2</span><span class="own mono">owner</span></header>
+      <p>Enterprise OKR software, owned end to end.</p>
+      <ul class="cl">
+        <li class="add"><span class="sym">+</span>Goal cycles, check-ins, cascades that follow the real org</li><li class="add"><span class="sym">+</span>AI help drafting goals from company strategy</li>
+        <li class="fix"><span class="sym">!</span>Progress counts that skipped key results under a goal</li>
+        <li class="learn"><span class="sym">→</span>Visibility is a feature. Who sees which goal matters as much as the goal.</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <header><span class="dot ok"></span><h3 class="mono">project-management</h3><span class="ver mono">v1.0</span><span class="own mono">built 0→1</span></header>
+      <p>A project management product, from one spec to release.</p>
+      <ul class="cl">
+        <li class="add"><span class="sym">+</span>Projects, dependencies, milestones, budgets, approvals, templates</li><li class="add"><span class="sym">+</span>An AI assistant that drafts weekly status updates</li>
+        <li class="fix"><span class="sym">!</span>Reports that would have been slow at scale</li>
+        <li class="learn"><span class="sym">→</span>Cutting a feature beats shipping a slow one. Reports come back when they can be fast.</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <header><span class="dot ok"></span><h3 class="mono">productivity-analytics</h3><span class="ver mono">v2.4</span><span class="own mono">owner</span></header>
+      <p>Turns everyday sales activity into scores and insights.</p>
+      <ul class="cl">
+        <li class="add"><span class="sym">+</span>Pipeline and opportunity insights</li><li class="add"><span class="sym">+</span>Per-person productivity scores, with backfill</li>
+        <li class="fix"><span class="sym">!</span>The same customer counted twice under two names</li>
+        <li class="learn"><span class="sym">→</span>Resolve who is who before you score anything.</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <header><span class="dot ok"></span><h3 class="mono">org-sync</h3><span class="ver mono">v1.3</span><span class="own mono">built 0→1</span></header>
+      <p>Keeps the org chart in step with HR records.</p>
+      <ul class="cl">
+        <li class="add"><span class="sym">+</span>Joiners, exits, notice periods, contract end dates</li><li class="add"><span class="sym">+</span>Manager changes and team moves decided together</li>
+        <li class="fix"><span class="sym">!</span>Two runs stepping on each other mid-publish</li>
+        <li class="learn"><span class="sym">→</span>AI reads the messy sheet; code decides; a person approves.</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <header><span class="dot ok"></span><h3 class="mono">compliance</h3><span class="ver mono">v1.0</span><span class="own mono">built 0→1</span></header>
+      <p>Tracks who must complete what, and by when.</p>
+      <ul class="cl">
+        <li class="add"><span class="sym">+</span>Recurring cycles, with training as the first kind of proof</li>
+        <li class="fix"><span class="sym">!</span>One failed reminder stopped every reminder after it</li>
+        <li class="learn"><span class="sym">→</span>Contain failures. One bad apple shouldn't empty the basket.</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <header><span class="dot ok"></span><h3 class="mono">platform</h3><span class="ver mono">v∞</span><span class="own mono">contributor</span></header>
+      <p>Shared groundwork the rest of the product stands on.</p>
+      <ul class="cl">
+        <li class="add"><span class="sym">+</span>Permissions, caching, admin tooling, faster team views</li>
+        <li class="fix"><span class="sym">!</span>A slow neighbour failing an entire export</li>
+        <li class="learn"><span class="sym">→</span>If it isn't critical, it doesn't get to block the request.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── how I work ───────────── -->
+<section class="block" id="how">
+  <h2 class="mono"><span class="hash">#</span> .github/workflows/how-i-work.yml</h2>
+  <p class="lede">Every feature I ship runs through the same pipeline. None of it is fancy. It's just the steps
+    I've learned not to skip.</p>
+
+  <div class="pipeline mono" aria-hidden="true">
+    <span class="stage">spec</span><span class="edge"></span>
+    <span class="stage">build</span><span class="edge"></span>
+    <span class="stage">review</span><span class="edge"></span>
+    <span class="stage">ship</span><span class="edge"></span>
+    <span class="stage">run</span>
+  </div>
+
+  <div class="jobs">
+    <article class="job">
+      <header class="mono"><span class="tick">✓</span> spec <span class="dim">· before any code</span></header>
+      <h3>Write it down first</h3>
+      <p>Large features start as one written spec: what it does, what it refuses, and the edge cases. Then it ships
+        in phases, each small enough to review properly.</p>
+      <p class="eg mono"><span class="dim">$</span> a new product went from one doc to ten reviewed phases</p>
+    </article>
+
+    <article class="job">
+      <header class="mono"><span class="tick">✓</span> build <span class="dim">· make bad states impossible</span></header>
+      <h3>Validate at the door, batch everything</h3>
+      <p>Reject bad input before anything is written, never halfway through. Read data in batches, not one row at a
+        time. Make every job safe to rerun.</p>
+      <p class="eg mono"><span class="dim">$</span> per-person lookups → a single pass over the team</p>
+    </article>
+
+    <article class="job">
+      <header class="mono"><span class="tick">✓</span> review <span class="dim">· until it's boring</span></header>
+      <h3>Fix the class, not the instance</h3>
+      <p>When review finds a bug, I look for every other place the same mistake could live and fix them together.
+        Big changes go through as many rounds as they need.</p>
+      <p class="eg mono"><span class="dim">$</span> five review rounds on one feature, then zero findings</p>
+    </article>
+
+    <article class="job">
+      <header class="mono"><span class="tick">✓</span> ship <span class="dim">· small and reversible</span></header>
+      <h3>Behind a switch, with a way back</h3>
+      <p>New features ship off by default, behind a flag. Changes that could hurt ask before they act. Commit
+        messages say what changed for the user, so the history doubles as a changelog.</p>
+      <p class="eg mono"><span class="dim">$</span> "one failed reminder no longer stops the rest"</p>
+    </article>
+
+    <article class="job">
+      <header class="mono"><span class="tick">✓</span> run <span class="dim">· it's mine after merge too</span></header>
+      <h3>Own it in production</h3>
+      <p>After a deploy I watch the logs and pods myself. A slow dependency shouldn't fail the whole request, so
+        non-critical calls go to the background and one failure stays contained.</p>
+      <p class="eg mono"><span class="dim">$</span> pager rings at 2 AM → it's my code, so it's my phone</p>
+    </article>
+  </div>
+
+  <div class="principles">
+    <h3 class="mono"><span class="hash">//</span> principles <span class="dim">(non-negotiable)</span></h3>
+    <ol>
+      <li><b>AI reads, code decides, people approve.</b> <span>Models are good at messy input and bad at being accountable. I use them for the first and keep the second.</span></li>
+      <li><b>Boring beats clever.</b> <span>Six months from now, the next engineer should understand it in one read.</span></li>
+      <li><b>Old events never settle new state.</b> <span>Retries and late messages happen, so the latest write wins on purpose, not by luck.</span></li>
+      <li><b>Leave it better, not rewritten.</b> <span>Fix what's in front of you; don't mass-rewrite code you weren't asked to touch.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────────── game ───────────── -->
+<section class="block" id="play">
+  <h2 class="mono"><span class="hash">#</span> ./keep-prod-alive <span class="dim"># a 45-second on-call shift</span></h2>
+  <p class="lede">Tickets come in. Drag each one onto the fix that solves it, or tap a ticket and then a fix.
+    Leave tickets waiting and uptime drops. Pick the wrong fix and it drops faster.</p>
+
+  <div class="game" id="game">
+    <div class="hud mono">
+      <span>uptime <b id="gUptime">100.0%</b></span>
+      <span>resolved <b id="gScore">0</b></span>
+      <span>shift <b id="gTime">45s</b></span>
+      <span class="dim">best <b id="gBest">0</b></span>
+    </div>
+    <div class="board">
+      <div class="queue" id="gQueue" aria-live="polite">
+        <div class="g-idle" id="gIdle">
+          <p class="mono">📟 you are on call.</p>
+          <button class="btn mono" id="gStart">start shift</button>
+        </div>
+      </div>
+      <div class="bins" id="gBins">
+        <button class="bin" data-fix="batch"><span>⚡</span><b>Batch it</b><small>one query, not hundreds</small></button>
+        <button class="bin" data-fix="idem"><span>🔁</span><b>Make it idempotent</b><small>retries &amp; latest-wins</small></button>
+        <button class="bin" data-fix="cache"><span>🧊</span><b>Fix the cache</b><small>invalidate or warm it</small></button>
+        <button class="bin" data-fix="async"><span>🧵</span><b>Move it off the path</b><small>background &amp; contain</small></button>
+        <button class="bin" data-fix="validate"><span>🛡️</span><b>Validate at the door</b><small>reject before writing</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── experience ───────────── -->
+<section class="block" id="deployments">
+  <h2 class="mono"><span class="hash">#</span> kubectl rollout history <span class="dim">deploy/career</span></h2>
+
+  <ol class="deploys">
+    <li class="deploy live">
+      <div class="rev mono">rev 4 <span class="tag live">LIVE</span></div>
+      <div class="d-body">
+        <div class="d-head">
+          <h3>Senior Software Engineer</h3>
+          <span class="org">Lyearn</span>
+        </div>
+        <div class="d-meta mono dim">Dec 2025 → present · Gurugram · full-time</div>
+        <p>Lead development of enterprise OKR and productivity analytics. Own the OKR module from API contracts
+          and access control to cascade logic that mirrors real org structures. I sit between backend
+          architecture (Spring Boot, GraphQL, event-driven infra) and product delivery.</p>
+        <ul class="bullets">
+          <li>Built Project Management, org sync and compliance from zero (see <a href="#services">/services</a>)</li>
+          <li>1,044 commits and 224 merged PRs in 2026</li>
+          <li>Build AI features into the product, not bolted on beside it</li>
+        </ul>
+        <div class="chips mono"><span>Java</span><span>Spring Boot</span><span>GraphQL</span><span>Apache Kafka</span><span>Couchbase</span><span>Redis</span></div>
+      </div>
+    </li>
+
+    <li class="deploy">
+      <div class="rev mono">rev 3</div>
+      <div class="d-body">
+        <div class="d-head">
+          <h3>Full Stack Developer</h3>
+          <span class="org">Imarticus Learning</span>
+        </div>
+        <div class="d-meta mono dim">Jan 2023 → Dec 2025 · Noida · hybrid · 3 yrs</div>
+        <p>Full-stack work on the MERN stack, including the legacy-to-React migration that taught me patience.</p>
+        <div class="chips mono"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>OOP</span></div>
+      </div>
+    </li>
+
+    <li class="deploy">
+      <div class="rev mono">rev 2</div>
+      <div class="d-body">
+        <div class="d-head">
+          <h3>Software Developer Intern</h3>
+          <span class="org">Wipro</span>
+        </div>
+        <div class="d-meta mono dim">Jun 2021 → Jul 2021 · Chennai</div>
+        <ul class="bullets">
+          <li>Designed an API that checks whether an applicant's photo meets the eligibility criteria. It passed 100% of Wipro's test cases.</li>
+          <li>Extracted COVID vaccination data from PDFs for the company website.</li>
+          <li>Built an e-business-card system for a client.</li>
+        </ul>
+        <div class="chips mono"><span>.NET Core</span><span>Node.js</span><span>REST APIs</span></div>
+      </div>
+    </li>
+
+    <li class="deploy">
+      <div class="rev mono">rev 1</div>
+      <div class="d-body">
+        <div class="d-head">
+          <h3>In-plant Trainee</h3>
+          <span class="org">ONGC</span>
+        </div>
+        <div class="d-meta mono dim">Dec 2019 → Jan 2020 · Rameswaram</div>
+        <p>Helped run SCADA with the control engineer: monitoring and controlling hundreds of variables across oil
+          wells. My first real-time telemetry system, just with more crude oil.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ───────────── stack / health ───────────── -->
+<section class="block" id="stack">
+  <h2 class="mono"><span class="hash">#</span> GET /actuator/health</h2>
+  <div class="health">
+    <div class="h-row h-head mono dim"><span>component</span><span>role</span><span>status</span><span>p99</span></div>
+    <div class="h-row mono"><span>java</span><span class="dim">language</span><span class="up">UP</span><span class="lat" data-base="3">—</span></div>
+    <div class="h-row mono"><span>spring-boot</span><span class="dim">services</span><span class="up">UP</span><span class="lat" data-base="8">—</span></div>
+    <div class="h-row mono"><span>graphql</span><span class="dim">apis</span><span class="up">UP</span><span class="lat" data-base="14">—</span></div>
+    <div class="h-row mono"><span>kafka</span><span class="dim">streaming</span><span class="up">UP</span><span class="lat" data-base="6">—</span></div>
+    <div class="h-row mono"><span>couchbase</span><span class="dim">nosql</span><span class="up">UP</span><span class="lat" data-base="4">—</span></div>
+    <div class="h-row mono"><span>redis</span><span class="dim">in-memory</span><span class="up">UP</span><span class="lat" data-base="1">—</span></div>
+    <div class="h-row mono"><span>ai-agents</span><span class="dim">product ai</span><span class="up">UP</span><span class="lat" data-base="420">—</span></div>
+    <div class="h-row mono"><span>node.js</span><span class="dim">services</span><span class="up">UP</span><span class="lat" data-base="9">—</span></div>
+    <div class="h-row mono"><span>react / mern</span><span class="dim">full stack</span><span class="warn">LEGACY</span><span class="lat" data-base="22">—</span></div>
+    <div class="h-row mono"><span>problem-solving</span><span class="dim">core</span><span class="up">UP</span><span class="lat">0ms</span></div>
+  </div>
+</section>
+
+<section class="block" id="loadtest">
+  <h2 class="mono"><span class="hash">#</span> wrk -t8 -c400 -d6s https://bishal.local/</h2>
+  <div class="lt">
+    <div class="lt-head">
+      <p class="lede" style="margin:0">Fire 10,000 requests at me and see what happens.</p>
+      <button class="btn mono" id="ltRun">run load test</button>
+    </div>
+    <canvas id="ltCanvas" height="180" aria-label="Latency chart during the load test"></canvas>
+    <div class="lt-stats mono">
+      <span>requests <b id="ltReq">0</b></span>
+      <span>rps <b id="ltRps">0</b></span>
+      <span>p50 <b id="ltP50">—</b></span>
+      <span>p99 <b id="ltP99">—</b></span>
+      <span>errors <b id="ltErr">0</b></span>
+    </div>
+    <div class="lt-log mono" id="ltLog"><span class="dim">idle. waiting for traffic.</span></div>
+  </div>
+</section>
+
+<!-- ───────────── education ───────────── -->
+<section class="block" id="config">
+  <h2 class="mono"><span class="hash">#</span> application.yml</h2>
+  <pre class="yaml mono"><span class="key">education</span>:
+  <span class="key">university</span>:
+    <span class="key">name</span>: <span class="str">National Institute of Technology, Tiruchirappalli</span>
+    <span class="key">degree</span>: <span class="str">Bachelor's, Instrumentation</span>
+    <span class="key">window</span>: <span class="str">2018-06 .. 2022-06</span>
+    <span class="key">picked-up</span>: [<span class="str">REST APIs</span>]
+  <span class="key">school</span>:
+    <span class="key">name</span>: <span class="str">Chennai Public School</span>
+    <span class="key">stream</span>: <span class="str">Higher Secondary, Computer Science</span>
+    <span class="key">grade</span>: <span class="str">A</span>
+    <span class="key">extra</span>: <span class="str">cricket team</span>
+
+<span class="comment"># instrumentation → software: same idea, fewer oil wells.</span></pre>
+</section>
+
+<!-- ───────────── leadership ───────────── -->
+<section class="block" id="jobs">
+  <h2 class="mono"><span class="hash">#</span> crontab -l <span class="dim"># past background jobs</span></h2>
+  <div class="cron">
+    <div class="cron-row">
+      <span class="sched mono">2019-12 → 2020-05</span>
+      <div><b>Vice President, oGE</b> <span class="dim">· AIESEC</span>
+        <p>Supervised a 12-person team that ran international exchange programmes for students.</p></div>
+    </div>
+    <div class="cron-row">
+      <span class="sched mono">2019-08 → 2019-12</span>
+      <div><b>Team Leader, PM &amp; oGE</b> <span class="dim">· AIESEC</span>
+        <p>Looked after students on semester-break exchanges, and ran workflow and admin on campus.</p></div>
+    </div>
+    <div class="cron-row">
+      <span class="sched mono">2019-01 → 2019-08</span>
+      <div><b>Member, oGV</b> <span class="dim">· AIESEC Trichy</span>
+        <p>Managed three students on a six-week exchange to Egypt, paperwork included.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot mono" id="end">
+  <pre class="resp-end"><span class="dim">HTTP/1.1</span> <span class="g">200 OK</span>
+<span class="dim">x-trace-id:</span> <span id="ftTrace">4bf92f35</span>
+<span class="dim">x-response-time:</span> <span id="ftTime">—</span>
+<span class="dim">cache-control:</span> no-store, always-learning
+
+{
+  <span class="key">"status"</span>: <span class="str">"you made it to the end of the request"</span>,
+  <span class="key">"next"</span>: <a href="https://www.linkedin.com/in/bishal-agarwal-b55521172" target="_blank" rel="noopener"><span class="str">"linkedin.com/in/bishal-agarwal"</span></a>,
+  <span class="key">"retryAfter"</span>: <span class="str">"never needed"</span>
+}</pre>
+  <div class="dim">process exited with code 0 · © <span id="yr"></span> Bishal Agarwal</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="features.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
