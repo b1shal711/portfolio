@@ -564,3 +564,49 @@ body.night .night-card .ghost::before { content: "☀ "; }
 @media (prefers-reduced-motion: reduce) {
   .city .bld { transform: none; transition: none; }
 }
+
+/* ═════════ mobile fixes ═════════ */
+.hero-grid > *, .charts > *, .board > *, .foot > * { min-width: 0; }
+.city-wrap .city { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #243140 transparent; }
+.city-swipe { display: none; }
+@media (max-width: 860px) {
+  main { padding: 0 14px; }
+  .block { margin: 52px 0; }
+  .cover { height: 150px; }
+  .hero-grid { padding: 0; }
+  .id-card { padding: 20px; }
+  .term-scroll { height: 400px; }
+  .term-body, .shell { padding-left: 14px; padding-right: 14px; font-size: 12px; }
+  .resp-end, .yaml, .arch { white-space: pre-wrap; word-break: break-word; font-size: 12px; padding: 16px; }
+  .foot { padding: 24px 14px 40px; }
+  .readme { padding: 4px 18px; }
+  .pipeline { flex-wrap: wrap; gap: 6px; }
+  .pipeline .edge { display: none; }
+  .stat { padding: 14px 16px; }
+  .stat b { font-size: 24px; }
+  .city-swipe { display: block; font-size: 11px; color: var(--dim); margin: 2px 4px 0; }
+  .hud { gap: 14px; padding: 10px 14px; }
+  .board { padding: 12px; min-height: 0; }
+  .queue { min-height: 220px; }
+  .bins { display: grid; grid-template-columns: 1fr 1fr; }
+  .bin { grid-template-columns: 24px 1fr; padding: 8px 10px; }
+  .bin span { font-size: 16px; }
+  .bin b { font-size: 13px; }
+  .bin small { display: none; }
+  .lt-stats { gap: 12px; }
+  .svc, .chart, .lt, .d-body { padding: 16px; }
+  .h-row { padding: 10px 14px; gap: 8px; }
+  .incident-banner { padding: 8px 14px; font-size: 12px; }
+}
+.svc .cl { padding-left: 0; }
+@media (max-width: 860px) {
+  .city-legend { gap: 6px 14px; }
+  .bins .bin:last-child { grid-column: span 2; }
+}
+@media (max-width: 860px) {
+  .cover { height: 190px; background-position: 78% 35%; }
+  .hero-grid { margin-top: -56px; }
+  .sb-right { display: flex !important; align-items: center; }
+  .sb-right > span { display: none; }
+  .night-btn { margin-right: 0; }
+}

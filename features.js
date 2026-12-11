@@ -35,8 +35,8 @@
   function drawCity() {
     const host = $('city');
     host.innerHTML = '';
-    const W = host.clientWidth || 1000, H = 260, ground = H - 26;
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', height: H }, host);
+    const W = Math.max(host.clientWidth || 1000, 600), H = 260, ground = H - 26;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, host);
 
     // sky: stars + moon
     const sky = el('g', { class: 'sky' }, svg);
@@ -115,7 +115,7 @@
   ].filter(([id]) => $(id));
   const total = spans.reduce((a, s) => a + s[2], 0);
   const traceId = Math.random().toString(16).slice(2, 10);
-  $('trId').textContent = traceId; $('ftTrace').textContent = traceId;
+  $('trId').textContent = traceId; $('ftTrace').textContent = traceId; $('ftTime').textContent = total + 'ms';
   const rowsEl = $('trRows'), bar = $('traceBar');
   let acc = 0;
   const rows = spans.map(([id, label, ms]) => {
