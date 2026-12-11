@@ -146,27 +146,28 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 /* deployments */
 .deploys { list-style: none; padding: 0; margin: 0; position: relative; }
 .deploys::before {
-  content: ""; position: absolute; left: 70px; top: 8px; bottom: 8px;
-  width: 1px; background: var(--line);
+  content: ""; position: absolute; left: 70px; top: 30px; bottom: 30px;
+  width: 1px; background: linear-gradient(180deg, var(--green), var(--line) 30%);
 }
-.deploy { display: grid; grid-template-columns: 70px 1fr; gap: 28px; margin-bottom: 22px; position: relative; }
+.deploy { display: grid; grid-template-columns: 52px 1fr; gap: 36px; margin-bottom: 14px; position: relative; }
+.deploy:last-child { margin-bottom: 0; }
 .deploy::before {
-  content: ""; position: absolute; left: 66px; top: 22px;
+  content: ""; position: absolute; left: 66px; top: 26px;
   width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--dim);
 }
-.deploy.live::before { background: var(--green); border-color: var(--green); }
-.rev { font-size: 12px; color: var(--dim); padding-top: 16px; text-align: right; padding-right: 16px; }
+.deploy.live::before { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 4px rgba(52, 211, 153, .15); }
+.rev { font-size: 12px; color: var(--dim); padding-top: 21px; text-align: right; line-height: 1.4; }
 .tag.live {
   display: inline-block; margin-top: 6px; padding: 1px 6px; border-radius: 4px;
   background: rgba(52, 211, 153, .12); color: var(--green); font-size: 10px; letter-spacing: .08em;
 }
 .d-body {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px 20px;
   transition: border-color .2s;
 }
 .d-body:hover { border-color: #2c3b4b; }
 .d-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
-.d-head h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.d-head h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.5; }
 .org { color: var(--green); font-weight: 500; }
 .d-meta { font-size: 12px; margin: 4px 0 8px; }
 .d-body p { margin: 8px 0; color: #c2ccd8; }
